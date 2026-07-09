@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Portfolio</title>
+  <meta name="description" content="Security research, responsible disclosure write-ups, projects, credits, and socials." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <header class="site-header">
+    <a href="#top" class="logo">Security Portfolio</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#posts">Posts</a>
+      <a href="#credits">Credits</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="hero-content">
+        <p class="eyebrow">Security Research • Development • Responsible Disclosure</p>
+        <h1 id="profile-name">Your Name / Alias</h1>
+        <p id="profile-title" class="hero-title">Security Researcher & Developer</p>
+        <p id="profile-bio" class="hero-bio">
+          I research web application behavior, API/state validation, client-side hardening, and practical security issues. This page collects selected write-ups, patched findings, technical projects, credits, and socials.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button primary" href="#posts">View Write-ups</a>
+          <a class="button secondary" href="#contact">Socials</a>
+        </div>
+
+        <div id="social-links" class="social-row" aria-label="Social links"></div>
+      </div>
+
+      <aside class="status-card" aria-label="Portfolio highlights">
+        <div>
+          <span class="status-number" id="patched-count">0</span>
+          <span class="status-label">Patched / resolved findings</span>
+        </div>
+        <div>
+          <span class="status-number" id="project-count">0</span>
+          <span class="status-label">Projects & technical notes</span>
+        </div>
+        <div>
+          <span class="status-number" id="credit-count">0</span>
+          <span class="status-label">Credits / acknowledgements</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="work" class="section split-section">
+      <div>
+        <p class="eyebrow">Focus</p>
+        <h2>What I work on</h2>
+      </div>
+      <div id="focus-list" class="focus-grid"></div>
+    </section>
+
+    <section id="posts" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Selected Security Work</p>
+          <h2>Posts & write-ups</h2>
+        </div>
+        <p class="section-note">Small, professional summaries of things I have found, tested, reported, patched, or built.</p>
+      </div>
+
+      <div id="post-grid" class="card-grid"></div>
+    </section>
+
+    <section id="credits" class="section split-section">
+      <div>
+        <p class="eyebrow">Career</p>
+        <h2>Credits & acknowledgements</h2>
+      </div>
+      <div id="credits-list" class="timeline"></div>
+    </section>
+
+    <section id="contact" class="section contact-card">
+      <p class="eyebrow">Contact</p>
+      <h2>Find me online</h2>
+      <p>
+        For security research, development work, collaboration, or questions, use one of the links below.
+      </p>
+      <div id="contact-links" class="social-row"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> <span id="footer-name">Your Name / Alias</span>. Built with GitHub Pages.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
