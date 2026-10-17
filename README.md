@@ -1,39 +1,14 @@
-# Security Portfolio GitHub Pages Site
+# dmonskull.github.io
 
-A simple professional landing page for security write-ups, responsible disclosure notes, projects, credits, and socials.
+landing page that shows the repos pinned on my github profile. only my own repos show up, pins of other peoples repos are skipped.
 
-## How to edit
+- `index.html` is the whole page
+- `.github/workflows/pages.yml` grabs the current pins with `.github/pinned.graphql` and deploys the site on every push and once a day
+- pin or unpin something on github and the page catches up by the next daily run (or run the workflow from the actions tab)
 
-Most edits happen in `script.js` inside the `portfolio` object.
+## setup
 
-Change:
+1. repo settings > pages > source: **github actions**
+2. push to `main`
 
-- `name`
-- `title`
-- `bio`
-- `socials`
-- `focus`
-- `posts`
-- `credits`
-
-You usually do not need to edit `index.html`.
-
-## How to publish with GitHub Pages
-
-1. Create a GitHub repository named `yourusername.github.io` for a personal website.
-2. Upload these files:
-   - `index.html`
-   - `style.css`
-   - `script.js`
-   - `README.md`
-3. Go to repository Settings.
-4. Open Pages.
-5. Choose:
-   - Source: Deploy from a branch
-   - Branch: main
-   - Folder: / root
-6. Save.
-
-Your site will be available at:
-
-`https://yourusername.github.io`
+the page also carries a built in copy of the pins, so it still works if the fetch ever fails or you open `index.html` straight from disk.

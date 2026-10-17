@@ -1,0 +1,42 @@
+query ($login: String!) {
+  user(login: $login) {
+    login
+    name
+    url
+    avatarUrl(size: 256)
+    websiteUrl
+    repositories(privacy: PUBLIC, ownerAffiliations: OWNER) {
+      totalCount
+    }
+    pinnedItems(first: 6, types: [REPOSITORY]) {
+      nodes {
+        ... on Repository {
+          name
+          nameWithOwner
+          description
+          url
+          homepageUrl
+          stargazerCount
+          forkCount
+          pushedAt
+          isArchived
+          primaryLanguage {
+            name
+            color
+          }
+          repositoryTopics(first: 5) {
+            nodes {
+              topic {
+                name
+              }
+            }
+          }
+          latestRelease {
+            tagName
+            url
+          }
+        }
+      }
+    }
+  }
+}

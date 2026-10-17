@@ -1,0 +1,52 @@
+name: deploy site
+
+# runs on every push, once a day, and from the actions tab,
+# so changing your pins on github shows up here within a day
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: fetch pinned repos
+        env:
+          # the built in token is enough for public pins. add a PINNED_TOKEN secret only if this ever comes back empty
+          GH_TOKEN: ${{ secrets.PINNED_TOKEN || github.token }}
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          if gh api graphql -F login="${{ github.repository_owner }}" -F query=@.github/pinned.graphql > pinned.tmp \
+            && jq -e '.data.user.pinnedItems.nodes | length > 0' pinned.tmp > /dev/null; then
+            mv pinned.tmp _site/pinned.json
+            jq -r '.data.user.pinnedItems.nodes[].name' _site/pinned.json
+          else
+            echo "::warning::could not fetch pinned repos, the page will use its built in copy"
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
