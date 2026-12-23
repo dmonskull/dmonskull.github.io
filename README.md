@@ -1,14 +1,21 @@
 # dmonskull.github.io
 
-landing page that shows the repos pinned on my github profile. only my own repos show up, pins of other peoples repos are skipped.
+my landing page. dark background with a slow violet glow and some orbits drifting around it, my name up top and the repos i have pinned on github along the bottom. only my own repos show up, pins of other peoples repos are skipped.
 
-- `index.html` is the whole page
-- `.github/workflows/pages.yml` grabs the current pins with `.github/pinned.graphql` and deploys the site on every push and once a day
-- pin or unpin something on github and the page catches up by the next daily run (or run the workflow from the actions tab)
+- `index.html` and `style.css` are the page
+- `background.js` draws the glow and orbits with webgl. no webgl or no js and you get a still version of the glow
+- `pinned.js` builds the pinned cards from `pinned.json`
+- `tools/update_pinned.py` writes `pinned.json` from whatever is pinned on my profile (needs the `gh` cli signed in)
+- `tools/serve.py` serves the folder at http://localhost:4321 and refreshes the pins on reload
 
-## setup
+## deploying
 
-1. repo settings > pages > source: **github actions**
-2. push to `main`
+`.github/workflows/pages.yml` runs `tools/update_pinned.py` and deploys the site on every push, once a day and from the actions tab. so pin or unpin something on github and the page catches up by the next daily run. if the fetch ever fails it just uses the `pinned.json` thats committed.
 
-the page also carries a built in copy of the pins, so it still works if the fetch ever fails or you open `index.html` straight from disk.
+repo settings > pages > source has to be **github actions**.
+
+## running it locally
+
+```
+python3 tools/serve.py
+```

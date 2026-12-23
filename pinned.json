@@ -1,0 +1,36 @@
+{
+  "repos": [
+    {
+      "name": "DMONET3",
+      "url": "https://github.com/dmonskull/DMONET3",
+      "description": "New & Improved AIO Xbox 360 Modding Tool!  XDRPC must be set as a plugin in dashlaunch for non devkit consoles!!",
+      "language": "C#",
+      "stars": 6,
+      "forks": 2
+    },
+    {
+      "name": "gauntlet-rust",
+      "url": "https://github.com/dmonskull/gauntlet-rust",
+      "description": "A 1:1 Rust (Bevy) rewrite of Gauntlet: Dark Legacy (GameCube) that aims to play exactly like the original, plus convenient extras: online co-op for up to 4 with invite codes and drop-in joining, Windows/macOS/Linux, widescreen, rebindable keyboard & mouse or any pad. Bring your own disc.",
+      "language": "Rust",
+      "stars": 5,
+      "forks": 1
+    },
+    {
+      "name": "OG360",
+      "url": "https://github.com/dmonskull/OG360",
+      "description": "mods and cheats for og xbox games while theyre running on the xbox 360 under xefu (backwards compatibility). works over xbdm on jtag/rgh consoles",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0
+    },
+    {
+      "name": "Unify360",
+      "url": "https://github.com/dmonskull/Unify360",
+      "description": "one console plugin that replaces jrpc, jrpc2, xdrpc, xrpc and the xdevkit xbdm.dll - load it and any old 360 tool just works. python + .net libraries included.",
+      "language": "C#",
+      "stars": 0,
+      "forks": 0
+    }
+  ]
+}

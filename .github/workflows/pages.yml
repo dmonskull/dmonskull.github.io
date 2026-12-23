@@ -32,15 +32,18 @@ jobs:
           # the built in token is enough for public pins. add a PINNED_TOKEN secret only if this ever comes back empty
           GH_TOKEN: ${{ secrets.PINNED_TOKEN || github.token }}
         run: |
-          mkdir -p _site
-          cp index.html _site/
-          if gh api graphql -F login="${{ github.repository_owner }}" -F query=@.github/pinned.graphql > pinned.tmp \
-            && jq -e '.data.user.pinnedItems.nodes | length > 0' pinned.tmp > /dev/null; then
-            mv pinned.tmp _site/pinned.json
-            jq -r '.data.user.pinnedItems.nodes[].name' _site/pinned.json
+          # if the fetch fails or comes back empty, keep the pinned.json thats committed
+          if python3 tools/update_pinned.py && jq -e '.repos | length > 0' pinned.json > /dev/null; then
+            jq -r '.repos[].name' pinned.json
           else
-            echo "::warning::could not fetch pinned repos, the page will use its built in copy"
+            git checkout -- pinned.json
+            echo "::warning::could not fetch pinned repos, using the committed pinned.json"
           fi
+
+      - name: build site
+        run: |
+          mkdir -p _site
+          cp index.html style.css background.js pinned.js pinned.json favicon.svg _site/
 
       - uses: actions/configure-pages@v5
 

@@ -1,2 +1,4 @@
 _site/
 .claude/
+*.tmp
+__pycache__/

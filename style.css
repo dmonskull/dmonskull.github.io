@@ -1,0 +1,394 @@
+:root {
+  --bg: #08070b;
+  --ink: #f3eeff;
+  --accent: #bca9fb;
+  --sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* A still version of the glow, used when WebGL or JavaScript is missing. */
+  --still: radial-gradient(ellipse 64% 56% at 50% 61%,
+    #f3eeff 0%, #bca9fb 15%, #7d5fe0 32%, #3a2785 50%, #150f2b 70%, #08070b 90%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+/* A column the height of the screen: name at the top, pinned repos at the bottom. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.no-gl body {
+  background-image: var(--still);
+}
+
+#bg {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.no-gl #bg {
+  display: none;
+}
+
+.top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.8vh, 18px);
+  padding: calc(clamp(36px, 8.5vh, 88px) + env(safe-area-inset-top)) 24px 0;
+}
+
+::selection {
+  background: rgba(188, 169, 251, 0.4);
+  color: #fff;
+}
+
+.name {
+  margin: 0 0.04em 0 0; /* balances the negative tracking so the word sits on centre */
+  font: 500 clamp(3.5rem, 2rem + 6vw, 6.5rem) / 0.9 var(--sans);
+  letter-spacing: -0.04em;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .name {
+    color: transparent;
+    background: linear-gradient(105deg, #c9b9ff 0%, #f3eeff 48%, #fff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+.links {
+  display: flex;
+  gap: clamp(12px, 2.4vw, 28px);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 14px 8px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.links a::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 9px;
+  left: 8px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.arrow {
+  width: 0.72em;
+  height: 0.72em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.links a:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 0;
+  border-radius: 6px;
+  color: #fff;
+}
+
+.links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.links a:focus-visible .arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Hover only where there is a real pointer, so it doesn't stick after a tap. */
+@media (hover: hover) {
+  .links a:hover {
+    color: #fff;
+  }
+
+  .links a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .links a:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+.links sup {
+  align-self: flex-start;
+  margin-left: -0.25em;
+  font-size: 0.72em;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+/* Pinned repositories, along the bottom. */
+
+main {
+  position: relative;
+  margin-top: auto;
+}
+
+.pinned {
+  padding: clamp(12px, 4vh, 36px) 0 calc(clamp(16px, 3.4vh, 30px) + env(safe-area-inset-bottom));
+}
+
+.pinned[hidden] {
+  display: none;
+}
+
+/* Dark glass, so the label and cards stay readable wherever the glow drifts. */
+.pinned-title,
+.repo {
+  border: 1px solid rgba(243, 238, 255, 0.1);
+  background-color: rgba(10, 9, 14, 0.68);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+}
+
+.pinned-title {
+  width: fit-content;
+  margin: 0 auto 6px;
+  padding: 8px 12px 8px 15px;
+  border-radius: 999px;
+  font: 500 0.6875rem / 1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 238, 255, 0.88);
+}
+
+.pinned-title sup {
+  font-size: 0.82em;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  vertical-align: 0.4em;
+  color: var(--accent);
+}
+
+/* One row. It centres when the cards fit and scrolls sideways when they don't. */
+.pinned-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.pinned-track::-webkit-scrollbar {
+  display: none;
+}
+
+.pinned-list {
+  --gap: 12px;
+  --edge: clamp(16px, 3vw, 32px);
+  /* The card width at which they all fit across the page. pinned.js sets --n. */
+  --fit: calc((min(100vw, 1280px) - 2 * var(--edge) - (var(--n, 3) - 1) * var(--gap)) / var(--n, 3));
+  display: flex;
+  gap: var(--gap);
+  margin: 0 auto;
+  padding: 6px var(--edge);
+  list-style: none;
+}
+
+.pinned-list li {
+  flex: none;
+  width: clamp(180px, var(--fit), 330px);
+  scroll-snap-align: center;
+}
+
+@media (max-width: 700px) {
+  .pinned-list li {
+    width: min(78vw, 300px);
+  }
+}
+
+.repo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 16px 18px 15px;
+  border-radius: 22px;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.repo svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+}
+
+.repo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.repo-top svg {
+  width: 9px;
+  height: 9px;
+  stroke-width: 1.4;
+  opacity: 0.5;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.25s ease;
+}
+
+.repo-name {
+  overflow: hidden;
+  font: 500 1.0625rem / 1.25 var(--sans);
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.repo-about {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 400 0.8125rem / 1.45 var(--sans);
+  color: rgba(243, 238, 255, 0.68);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: auto;
+  padding-top: 4px;
+  font: 500 0.6875rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(243, 238, 255, 0.78);
+}
+
+.repo-lang,
+.repo-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.repo-lang::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.repo-stat svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 1.3;
+}
+
+.repo:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.repo:focus-visible .repo-top svg {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+@media (hover: hover) {
+  .repo:hover {
+    border-color: rgba(188, 169, 251, 0.55);
+    background-color: rgba(20, 16, 32, 0.72);
+    transform: translateY(-3px);
+  }
+
+  .repo:hover .repo-top svg {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .name,
+  .links {
+    animation: arrive 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  }
+
+  .links {
+    animation-delay: 0.5s;
+  }
+
+  .pinned-title {
+    animation: fade 1s ease var(--wait, 0.9s) backwards;
+  }
+
+  /* --i is the card's position and --wait holds the row back on first load. */
+  .repo {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--wait, 0.9s) + var(--i, 0) * 90ms) backwards;
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(8px);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
